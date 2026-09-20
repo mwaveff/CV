@@ -158,14 +158,6 @@ h2::after {
     width: 44px;
     height: 2px;
     background: var(--accent);
-    transition: width 0.6s ease;
-}
-
-.profil:hover h2::after,
-.experience:hover h2::after,
-.education:hover h2::after,
-.rodo:hover h2::after {
-    width: 96px;
 }
 
 h3 {
