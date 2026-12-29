@@ -3,232 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nazar Vavryk, Computer Vision and AI Engineer</title>
-<meta name="description" content="CV of Nazar Vavryk: Computer Vision and AI Engineer, Python Backend Developer, founder of Native Solutions.">
+<title>Nazar Vavryk, AI-native engineer</title>
+<meta name="description" content="AI-native engineer. I connect many AI models into one system with agents, RAG, MCP servers and skills. Founder of Native Solutions.">
 <link rel="canonical" href="https://mwaveff.github.io/CV/">
-<meta property="og:title" content="Nazar Vavryk, Computer Vision and AI Engineer">
-<meta property="og:description" content="Python backend, real-time video analytics, AI automation. Pick a skill and the page finds the proof.">
+<meta property="og:title" content="Nazar Vavryk, AI-native engineer">
+<meta property="og:description" content="AI-native engineer. I connect many AI models into one system with agents, RAG, MCP servers and skills. Founder of Native Solutions.">
 <meta property="og:url" content="https://mwaveff.github.io/CV/">
 <meta property="og:type" content="profile">
-<meta name="theme-color" content="#FFCE1F">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="64x64" href="Photo/icons8-page-64.png">
-<link rel="preload" href="FONT/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cv.css?v=2">
+<link rel="preload" href="FONT/hostgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cv.css?v=4">
 </head>
 <body>
-<a class="skip" href="#experience">Skip to experience</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#links">Skip to links</a>
 
-<header class="hero">
-  <nav aria-label="Sections">
-    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-  </nav>
-  <h1><span class="first">Nazar</span> <span class="last">Vavryk</span></h1>
-  <figure>
-    <img src="Photo/nazar.webp" width="864" height="1184" alt="Nazar Vavryk in a blue striped shirt" fetchpriority="high">
-    <canvas class="lens" width="864" height="1184" aria-hidden="true"></canvas>
-    <div class="boxes" aria-hidden="true">
-      <i class="b person"><b>person: founder of a studio</b></i>
-      <i class="b face"><b>face: that is me</b></i>
-      <i class="b eye"><b>edges, computed live</b></i>
-    </div>
-  </figure>
-  <div class="role">
-    <p class="big">Computer Vision and AI Engineer, Python Backend Developer</p>
-  </div>
-  <div class="act">
-    <a class="btn" href="mailto:nazarvavryk774@gmail.com">Write to me</a>
-    <a class="btn line" href="https://github.com/mwaveff" target="_blank" rel="noopener">GitHub</a>
+<header>
+  <nav aria-label="Sections"><a href="#ai">AI</a><a href="#links">Links</a><a href="#path">Experience</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <div class="top">
+    <h1>Nazar Vavryk</h1>
+    <p class="role">AI-native engineer</p>
+    <p class="about">I connect many AI models into one working system: agents, RAG, MCP servers and skills I write myself. With it I ship websites, Telegram bots and automation. Founder of Native Solutions.</p>
+    <p class="go"><a class="btn" href="https://t.me/mwaveff" target="_blank" rel="noopener">Message me</a><a class="btn ghost" href="Nazar-Vavryk-CV.pdf" target="_blank" rel="noopener">CV in PDF</a></p>
   </div>
 </header>
 
 <main>
-<section class="intro">
-  <p>Python Backend and Computer Vision / AI Engineer with commercial experience building scalable FastAPI services, REST APIs, and asynchronous systems, and deploying YOLO-based real-time video analytics to production. Today I run my own studio, where I build Telegram bots, AI agents and automation on PostgreSQL, Redis, Docker and LLMs.</p>
-  <dl>
-    <div><dt>higher mAP on specific edge cases</dt><dd>+15%</dd></div>
-    <div><dt>less time to prepare a dataset</dt><dd>&minus;40%</dd></div>
-    <div><dt>validation accuracy of my violence-in-video classifier</dt><dd>93%</dd></div>
-    <div><dt>in Kaggle House Prices</dt><dd>Top 80</dd></div>
-  </dl>
-</section>
-
-<section class="street" aria-labelledby="st-h">
-  <canvas id="street" role="img" aria-label="Animated street seen from above. A simulated detector draws boxes around cars, buses, people and bikes."></canvas>
-  <div class="panel">
-    <h2 id="st-h">What my work looks like</h2>
-    <p>A small simulation of a detector on live video. Raise the threshold and it keeps only what it is sure about.</p>
-    <label for="thr">Confidence threshold <output id="thv">50%</output></label>
-    <input id="thr" type="range" min="30" max="95" value="50">
-    <div class="count"><span><b id="c0">0</b> vehicles</span><span><b id="c1">0</b> people</span><span><b id="c2">0</b> bikes</span></div>
-    <button type="button" id="hold" aria-pressed="false">Pause video</button>
+<section id="ai" class="white">
+  <h2>Agentic OS, my system of many models</h2>
+  <p class="lead">I designed one environment where agents, cloud models and models on my own hardware work together. Pick a task and see where it goes.</p>
+  <div class="os">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="ask" role="group" aria-label="Pick a task">
+      <button type="button" data-m="claude" aria-pressed="true">Write code</button>
+      <button type="button" data-m="gemma" aria-pressed="false">Everyday task</button>
+      <button type="button" data-m="glm" aria-pressed="false">Long document</button>
+      <button type="button" data-m="qwen" aria-pressed="false">Hard reasoning</button>
+      <button type="button" data-m="local" aria-pressed="false">Private data</button>
+    </div>
+    <div class="hub"><b>Router</b><span>LiteLLM, one address for 20+ models, cost log</span></div>
+    <ul class="mod">
+      <li data-k="claude" class="on"><b>Claude</b><span>cloud, with Claude Code</span></li>
+      <li data-k="gemma"><b>Gemma 4</b><span>on my laptop, answers in 4 seconds</span></li>
+      <li data-k="glm"><b>GLM-5.3-Flash</b><span>cloud, won my long-document test</span></li>
+      <li data-k="qwen"><b>Qwen3.5-122B</b><span>rented GPU, llama.cpp, on demand</span></li>
+      <li data-k="local"><b>Local models only</b><span>the data never leaves my hardware</span></li>
+    </ul>
+  </div>
+  <p class="why" role="status">Code goes to Claude, the main agent of the system.</p>
+  <div class="base">
+    <div><b>Agents</b><span>Claude Code, Hermes Agent</span></div>
+    <div><b>Memory</b><span>Obsidian and Pinecone: agents search it and write decisions back</span></div>
+    <div><b>Tools over MCP</b><span>Blender, ComfyUI, browser, my own servers</span></div>
   </div>
 </section>
 
-<div class="detect" role="group" aria-label="Find proof of a skill">
-  <span class="ask">Detect in this CV</span>
-  <div class="cls">
-    <button type="button" data-k="cv" aria-pressed="false">Computer vision</button>
-    <button type="button" data-k="be" aria-pressed="false">Backend</button>
-    <button type="button" data-k="ml" aria-pressed="false">Data and ML</button>
-    <button type="button" data-k="au" aria-pressed="false">Automation</button>
-  </div>
-  <button type="button" class="next" hidden>Next match</button>
-  <span class="st" role="status"></span>
-</div>
+<section class="ways">
+  <h2>What I do with AI</h2>
+  <ul>
+    <li><h3>RAG and expert agents</h3><p>Built an advisor on 48 expert videos and 1,114 fragments. Vector and keyword search work together, and every answer links to the exact minute. Several roles can debate a task, then a moderator sums up.</p></li>
+    <li><h3>My own MCP servers</h3><p>Long-term memory for agents, a simple browser for small models, a shop admin panel and an orchestrator that runs many Claude sessions as one team.</p></li>
+    <li><h3>Local models</h3><p>Run and tune them with llama.cpp and Ollama: mixture-of-experts models with weights in RAM, GPU servers on RunPod that switch on by request.</p></li>
+    <li><h3>Choosing by tests</h3><p>I do not guess which model is better. My test set checks facts, math, JSON, tools, browser work, speed and price on the same tasks.</p></li>
+    <li><h3>Skills and hooks</h3><p>I turn repeated work into skills an agent follows, and hooks that check its output: from shop content to 3D video rendered by code.</p></li>
+  </ul>
+</section>
 
-<section id="experience">
+<section id="links" class="white">
+  <h2>Find me</h2>
+  <ul class="soc">
+    <li><a href="https://github.com/mwaveff" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><b>GitHub</b><span>mwaveff</span></a></li><li><a href="https://www.linkedin.com/in/nazar-vavryk777/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><b>LinkedIn</b><span>nazar-vavryk777</span></a></li><li><a href="https://t.me/mwaveff" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><b>Telegram</b><span>@mwaveff</span></a></li><li><a href="https://www.instagram.com/nevermint0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg><b>Instagram</b><span>@nevermint0</span></a></li><li><a href="https://www.kaggle.com/mwaveff" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 1h4v12.500L15.500 7h5.200l-7 7 7.300 9h-5L10.700 16.700 9 18.300V23H5z"/></svg><b>Kaggle</b><span>mwaveff</span></a></li><li><a href="https://dou.ua/users/nazar-vavrik/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v13h-9l-5 5v-5H3z"/></svg><b>DOU</b><span>nazar-vavrik</span></a></li>
+  </ul>
+</section>
+
+<section id="path">
   <h2>Experience</h2>
-
-  <article class="job">
-    <div class="who">
-      <h3>Native Solutions</h3>
-      <p>Founder and developer</p>
-      <p class="when">My own studio, remote<br><time datetime="2026">2026</time> to present</p>
-    </div>
-    <ul>
-      <li data-c="be">Founded a studio that builds websites, Telegram bots, AI agents and automation for businesses, and lead a team of three</li>
-      <li data-c="be au">Built the internal client panel: FastAPI, async SQLAlchemy, PostgreSQL, Redis and ARQ workers, with a React and TypeScript interface, deployed with Docker &amp; Caddy</li>
-      <li data-c="be au">Built nativesolutions.dev in two languages: 26 live demos, a blog, a price list managed from the panel and lead delivery to Telegram</li>
-      <li data-c="au be">Published open-source tools: a Telegram booking bot, a website lead form and an n8n workflow that retries lost messages</li>
-    </ul>
-  </article>
-
-  <article class="job">
-    <div class="who">
-      <h3>IT Group Company</h3>
-      <p>Computer Vision Engineer / Python Backend Developer</p>
-      <p class="when">Full-time, Kazakhstan<br><time datetime="2025-10">October 2025</time> to <time datetime="2026-09">September 2026</time></p>
-    </div>
-    <ul>
-      <li data-c="cv ml">Developed and optimized custom YOLO-based models for real-time object detection, achieving a <strong>15% increase in mAP</strong> for specific edge-case scenarios</li>
-      <li data-c="cv">Improved video stream inference performance, reducing CPU/GPU overhead by utilizing model optimization techniques and efficient memory management</li>
-      <li data-c="be cv">Architected robust REST APIs using FastAPI to bridge ML models with frontend clients, ensuring seamless end-to-end integration</li>
-      <li data-c="be">Designed and optimized relational database schemas (PostgreSQL) to efficiently log and store metadata from processed video feeds</li>
-    </ul>
-  </article>
-
-  <article class="job">
-    <div class="who">
-      <h3>CSO Digital</h3>
-      <p>Computer Vision Engineer / Python Backend Developer</p>
-      <p class="when">Part-time, Ukraine<br><time datetime="2025-03">March 2025</time> to <time datetime="2026-05">May 2026</time></p>
-    </div>
-    <ul>
-      <li data-c="be cv">Designed and deployed scalable FastAPI services for real-time video processing, integrating asynchronous endpoints (Asyncio) to handle multiple data streams simultaneously</li>
-      <li data-c="ml cv au">Built and optimized data processing pipelines that automated image preprocessing and augmentation, <strong>reducing dataset preparation time by 40%</strong></li>
-      <li data-c="cv">Integrated and fine-tuned YOLO and OpenCV solutions into production, ensuring stable real-time CV inference under high load</li>
-    </ul>
-  </article>
+  <ol class="jobs">
+    <li><h3>Native Solutions</h3><div><p class="pos">Founder and AI-native engineer</p><p>My studio of three. I design and ship websites, Telegram bots, AI agents and automation, from the first idea to the server.</p></div><p class="when">2026 to present</p></li><li><h3>Remote Helpers</h3><div><p class="pos">IT Developer, Python and process automation</p><p>Part-time, United States, remote. Backend services and automations that removed manual work, plus marketing analytics.</p></div><p class="when">May 2026 to November 2026</p></li><li><h3>IT Group Company</h3><div><p class="pos">Computer Vision Engineer / Python Backend Developer</p><p>Real-time video analytics in production. Raised mAP by 15% on hard edge cases and cut inference latency by 35%.</p></div><p class="when">October 2025 to September 2026</p></li><li><h3>CSO Digital</h3><div><p class="pos">Full-Stack Developer, AI / Computer Vision Engineer</p><p>Services for live video and a Flutter dashboard. Cut dataset preparation time by 40%.</p></div><p class="when">March 2025 to September 2026</p></li>
+  </ol>
 </section>
 
-<section class="studio" id="projects">
-  <div class="wall" aria-hidden="true">
-    <img src="Photo/site-restaurant.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-carwash.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-dental.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-psychologist.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-shop.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-autoservice.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-beauty.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-language.webp" width="800" height="555" alt="" loading="lazy"><img src="Photo/site-fitness.webp" width="800" height="555" alt="" loading="lazy">
-  </div>
-  <div class="txt">
-    <h2>My studio, open to click</h2>
-    <p>Every demo here is our own project and works in the browser: order a steak, wash a car, pick a tooth.</p>
-    <p><a class="btn sun" href="https://nativesolutions.dev/en/examples/" target="_blank" rel="noopener">Try the 26 demos</a></p>
-  </div>
-  <figure class="phone">
-    <video src="Photo/reel.mp4" poster="Photo/reel.webp" width="432" height="768" muted loop playsinline controls preload="none" aria-label="Studio video, 30 seconds: code turns into a restaurant website"></video>
-    <figcaption>Studio video, 3D rendered from code</figcaption>
-  </figure>
+<section id="work" class="white">
+  <h2>Work you can open</h2>
+  <ul class="pro">
+    <li><a href="https://nativesolutions.dev/en/examples/" target="_blank" rel="noopener"><b>Native Solutions</b><span>26 live demos you can click through</span></a></li><li><a href="https://mwaveff.github.io/PDF_insight/" target="_blank" rel="noopener"><b>PDF Insight</b><span>A PDF becomes a summary and strict JSON</span></a></li><li><a href="https://github.com/mwaveff/Enterprise-Document-Automation-Agent" target="_blank" rel="noopener"><b>Contract agent</b><span>A multi-stage agent that reads contracts and checks risks</span></a></li><li><a href="https://github.com/nativesolutions-dev/telegram-booking-bot" target="_blank" rel="noopener"><b>Booking bot</b><span>Clients book themselves in Telegram</span></a></li><li><a href="https://github.com/mwaveff/Video-Violence-Classifier" target="_blank" rel="noopener"><b>Violence classifier</b><span>Finds violence in video, 93% on validation</span></a></li><li><a href="https://github.com/mwaveff/Kaggle_Competition_House_80place" target="_blank" rel="noopener"><b>House Prices</b><span>80th place on Kaggle</span></a></li>
+  </ul>
 </section>
 
-<section class="work">
-  <h2>Projects with proof</h2>
-
-  <article class="p">
-    <div><h3>Violence detection in video</h3>
-      <p data-c="cv ml">A CNN-LSTM classifier: ResNet-18 reads each of 10 frames, an LSTM reads the motion between them. <strong>93% validation accuracy.</strong> Python, PyTorch, OpenCV.</p>
-      <a href="https://github.com/mwaveff/Video-Violence-Classifier" target="_blank" rel="noopener">Code on GitHub</a></div>
-    <div class="pic net" aria-hidden="true"><div class="fr"><i></i><i></i><i></i><i></i><i></i></div><div class="nd"><span>ResNet-18</span><span>LSTM</span><span class="r">Violence: yes / no</span></div></div>
-  </article>
-
-  <article class="p">
-    <div><h3>PDF Insight</h3>
-      <p data-c="be au ml">Drop a PDF and get a short summary plus strict JSON: type, entities, amounts, dates. FastAPI, Gemini, React and TypeScript, with every answer validated against a schema.</p>
-      <a href="https://mwaveff.github.io/PDF_insight/" target="_blank" rel="noopener">Open the live demo</a> <a href="https://github.com/mwaveff/PDF_insight" target="_blank" rel="noopener">Code</a></div>
-    <div class="pic pdf" aria-hidden="true"><div class="sheet"><i></i><i></i><i class="m"></i><i></i><i class="m"></i><i></i></div><pre>{
-  "type": "invoice",
-  "amounts": [{
-    "value": 1500,
-    "currency": "PLN"
-  }],
-  "date": "2026-03-05"
-}</pre></div>
-  </article>
-
-  <article class="p">
-    <div><h3>Kaggle House Prices, Top 80</h3>
-      <p data-c="ml">An ensemble of gradient-boosted models in Python. Behind it: end-to-end pipelines with Scikit-learn, XGBoost and Pandas, from preprocessing to forecasting.</p>
-      <a href="https://github.com/mwaveff/Kaggle_Competition_House_80place" target="_blank" rel="noopener">Notebook on GitHub</a></div>
-    <div class="pic city" aria-hidden="true"><i style="height:34%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:58%"></i><i class="top" style="height:88%"><b>80th place</b></i><i style="height:71%"></i></div>
-  </article>
-
-  <article class="p">
-    <div><h3>Telegram booking bot</h3>
-      <p data-c="au be">Clients pick a service, a day and a free time. The bot blocks double bookings, reminds before the visit and reports to the owner. Python, aiogram, SQLite, tests.</p>
-      <a href="https://github.com/nativesolutions-dev/telegram-booking-bot" target="_blank" rel="noopener">Code on GitHub</a></div>
-    <div class="pic chat" aria-hidden="true"><p>Haircut, tomorrow</p><p class="me">Free: <span>10:00</span><span class="on">12:30</span><span>15:00</span></p><p>12:30</p><p class="me">Booked. I will remind you.</p></div>
-  </article>
-
-  <article class="news">
-    <h3>A newsroom that waits for a human</h3>
-    <ul>
-      <li data-c="au">Built a content assistant that turns a topic or a fresh news search (Tavily) into a Telegram channel post. It started in n8n and now runs inside my own FastAPI panel with any OpenAI-compatible LLM</li>
-      <li data-c="au be">Nothing goes live without a person: each draft waits for Publish, Edit or Reject in Telegram, and autoposting only prepares drafts on schedule</li>
-    </ul>
-    <div class="flow" data-s="wait">
-      <ol>
-        <li>Topic</li><li>News search</li><li>LLM draft</li><li>Checks</li><li class="gate">Human</li><li class="out">Channel</li>
-      </ol>
-      <div class="say">
-        <p role="status">The draft is ready. Your decision?</p>
-        <div><button type="button" data-a="ok">Publish</button><button type="button" data-a="edit">Edit</button><button type="button" data-a="no">Reject</button></div>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <dl>
-    <div class="s1" data-c="cv"><dt>Computer vision and deep learning</dt><dd>YOLO v8/v11, OpenCV, X3D, ResNet, LSTM, PyTorch, Video Stream Processing, RTSP, WebRTC, Image Augmentation, Model Fine-Tuning</dd></div>
-    <div class="s2" data-c="be"><dt>Backend and architecture</dt><dd>Python, FastAPI, Django, RESTful APIs, Asyncio, SQLAlchemy, Alembic, Pydantic, Microservices, MVC Architecture, OOP &amp; Design Patterns, React, TypeScript</dd></div>
-    <div class="s3" data-c="au"><dt>AI agents and automation</dt><dd>LLM Integration, OpenAI-compatible APIs, Gemini, n8n, aiogram, Telethon, Advanced Telegram Bots, Celery, ARQ, RabbitMQ/Redis, Task Queues, Message Brokers, Webhooks, Third-Party API Integration, RSS/Web Scraping</dd></div>
-    <div class="s4" data-c="ml"><dt>Data science and ML</dt><dd>Scikit-learn, XGBoost, Pandas, NumPy, Feature Engineering, Model Evaluation Metrics, Data Pipelines, Matplotlib, Jupyter Notebook</dd></div>
-    <div class="s5" data-c="be"><dt>Databases and caching</dt><dd>PostgreSQL, MySQL, SQLite, MongoDB, NoSQL, Redis, SQL Optimization, Indexing, Query Profiling, Caching &amp; Session Storage</dd></div>
-    <div class="s6" data-c="be"><dt>DevOps and tools</dt><dd>Docker, Docker Compose, Caddy, Linux/Bash, CI/CD, Git, Pytest, AWS, ELK, Loguru, Logging, PyArmor, Cisco</dd></div>
-  </dl>
-</section>
-
-<section class="facts">
-  <div><h2>Education</h2>
-    <p><strong>Opole University of Technology, Poland</strong><br>Computer Science, extramural<br>2024 to present</p>
-    <p><strong>National University of Lviv, Ukraine</strong><br>Computer Science<br>2023 to 2024</p></div>
-  <div><h2>Languages</h2>
-    <p><strong>Ukrainian</strong> native<br><strong>Russian</strong> C2<br><strong>English</strong> B2<br><strong>Polish</strong> B2</p></div>
-  <div><h2>Certificates</h2>
-    <p><strong>Kaggle</strong><br>Python, Machine Learning, SQL</p><p><strong>Google</strong><br>Agents Intensive</p></div>
+<section class="know">
+  <div><h2>I work with</h2><p>Claude Code, Hermes Agent, MCP, LiteLLM, llama.cpp, Ollama, RunPod, Pinecone, Obsidian, Whisper, ComfyUI, n8n, Anthropic, OpenAI, Gemini and OpenRouter APIs. Python, FastAPI, React, TypeScript, Flutter, PostgreSQL, Redis, Docker, PyTorch, OpenCV, ONNX</p></div>
+  <div><h2>I speak</h2><p>Ukrainian (native), Russian C2, English B2, Polish B2</p></div>
+  <div><h2>I study</h2><p>Computer Science, Opole University of Technology, Poland, 2024 to present. Before that, National University of Lviv, 2023 to 2024</p><p>Certificates: Google AI Agents Intensive, Cisco CCNA Introduction to Networks (2026), Kaggle Python, Machine Learning, SQL</p></div>
 </section>
 </main>
 
 <footer id="contact">
-  <h2>Show me a problem worth detecting</h2>
-  <a class="mail" href="mailto:nazarvavryk774@gmail.com">nazarvavryk774@gmail.com</a>
-  <ul>
-    <li><a href="tel:+380969089014">+380 96 908 90 14</a></li>
-    <li><a href="tel:+48576279794">+48 576 279 794</a></li>
-    <li><a href="https://www.linkedin.com/in/nazar-vavryk777/" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="https://github.com/mwaveff" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="https://nativesolutions.dev/en/" target="_blank" rel="noopener">nativesolutions.dev</a></li>
-    <li><button type="button" id="print">Save as PDF</button></li>
-  </ul>
-  <p class="gdpr">I hereby consent to the processing of my personal data for the purposes of the recruitment process in accordance with GDPR.</p>
+  <h2>Have an idea? Write.</h2>
+  <div class="who"><img src="Photo/nazar-s.webp" width="320" height="400" alt="Nazar Vavryk" loading="lazy"><p class="how"><a href="mailto:nazarvavryk774@gmail.com">nazarvavryk774@gmail.com</a><a href="tel:+380969089014">+380 96 908 90 14</a><a href="tel:+48576279794">+48 576 279 794</a></p></div>
+  <div class="st">
+    <p>My studio: <a href="https://nativesolutions.dev/en/" target="_blank" rel="noopener">nativesolutions.dev</a></p>
+    <ul><li><a href="https://t.me/aiworldnetwork" target="_blank" rel="noopener" aria-label="Native Solutions, Telegram channel" title="Telegram channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></li><li><a href="https://www.instagram.com/native.solutions.official/" target="_blank" rel="noopener" aria-label="Native Solutions, Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a></li><li><a href="https://www.tiktok.com/@native_solutions" target="_blank" rel="noopener" aria-label="Native Solutions, TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a href="https://www.linkedin.com/company/145541241/" target="_blank" rel="noopener" aria-label="Native Solutions, LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a href="https://github.com/nativesolutions-dev" target="_blank" rel="noopener" aria-label="Native Solutions, GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li></ul>
+  </div>
+  <p class="end"><span>I consent to the processing of my personal data for recruitment purposes in accordance with GDPR.</span><button type="button" id="mo">Stop background</button></p>
 </footer>
-<div class="ret" aria-hidden="true"><b></b></div>
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

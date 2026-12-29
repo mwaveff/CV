@@ -1,175 +1,70 @@
 {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  document.documentElement.classList.add('js');
+  const c = document.querySelector('#bg'), btn = document.querySelector('#mo'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const gl = c.getContext('webgl', {antialias: false, alpha: false, powerPreference: 'low-power'});
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;uniform vec2 r,m;uniform float t;
+    float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+    float f(vec2 p){return n(p)*.62+n(p*2.03+7.1)*.27+n(p*4.1+3.7)*.11;}
+    void main(){
+      vec2 u=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);u+=m*.12;
+      vec2 a=u*.72+vec2(t*.021,-t*.014);
+      vec2 q=vec2(f(a+vec2(0.,t*.03)),f(a+vec2(5.2,1.3-t*.025)));
+      vec2 w=u+1.35*(q-.5);
+      float d=dot(w,vec2(.62,.78));
+      float s=d*5.2+f(w*.9+q*1.2+t*.03)*7.5+t*.16;
+      float c=.5+.5*sin(s),e=.5+.5*sin(s*2.1+q.x*6.+1.1);
+      float l=pow(c,3.2)*(.34+.66*pow(e,1.6))+pow(c,22.)*.35;
+      l*=.35+.75*smoothstep(.25,.7,f(u*.8+q+9.));
+      l+=(h(gl_FragCoord.xy+fract(t))-.5)*.03;
+      gl_FragColor=vec4(vec3(clamp(l+.015,0.,1.)),1.);
+    }`;
+  let play = !calm, seen = 0, clock = 31, last = 0, mx = 0, my = 0, tx = 0, ty = 0;
+  if (gl) {
+    const mk = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'p'), 2, gl.FLOAT, false, 0, 0);
+      const U = k => gl.getUniformLocation(p, k), R = U('r'), T = U('t'), M = U('m');
+      const draw = () => { gl.uniform2f(R, c.width, c.height); gl.uniform1f(T, clock); gl.uniform2f(M, mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      const size = () => { const k = Math.min(1, 1100 / Math.max(innerWidth, innerHeight)); c.width = innerWidth * k; c.height = innerHeight * k; gl.viewport(0, 0, c.width, c.height); draw(); };
+      const loop = t => {
+        if (!play || document.hidden) { seen = 0; return; }
+        if (t - last > 30) { clock += Math.min(.1, (t - last) / 1000); last = t; mx += (tx - mx) * .04; my += (ty - my) * .04; draw(); }
+        requestAnimationFrame(loop);
+      };
+      const start = () => { if (play && !seen && !document.hidden) { seen = 1; last = performance.now(); requestAnimationFrame(loop); } };
+      addEventListener('resize', size); document.addEventListener('visibilitychange', start);
+      addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = .5 - e.clientY / innerHeight; }, {passive: true});
+      const say = () => { btn.textContent = play ? 'Stop background' : 'Move background'; };
+      btn.addEventListener('click', () => { play = !play; say(); start(); });
+      say(); size(); start();
+    } else { c.remove(); btn.remove(); }
+  } else { c.remove(); btn.remove(); }
 
-  const bar = $('.detect'), next = $('.next'), st = $('.st'), items = $$('[data-c]');
-  let hits = [], at = -1;
-  const go = i => {
-    hits.forEach(h => h.classList.remove('now'));
-    at = i % hits.length;
-    hits[at].classList.add('now');
-    hits[at].scrollIntoView({block: 'center'});
-    st.textContent = `Match ${at + 1} of ${hits.length}`;
+  const os = document.querySelector('.os'), wire = document.querySelector('.wires'), asks = [...document.querySelectorAll('.ask button')], mods = [...document.querySelectorAll('.mod li')], hub = document.querySelector('.hub'), why = document.querySelector('.why');
+  const tell = {claude: 'Code goes to Claude, the main agent of the system.', gemma: 'Simple tasks stay on my laptop: free, fast, 5 of 5 in my browser test.', glm: 'Long documents go to GLM-5.3-Flash: 3 of 3 in my test, for a fraction of a cent.', qwen: 'A big open model wakes up on a rented GPU and shuts down when it is idle.', local: 'A rule in the router: private data goes only to my own hardware.'};
+  let run = 0;
+  const lines = () => {
+    const o = os.getBoundingClientRect(), hb = hub.getBoundingClientRect(), pick = asks.find(a => a.getAttribute('aria-pressed') === 'true');
+    const y = r => r.top + r.height / 2 - o.top, hy = y(hb), d = (x1, y1, x2, y2) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+    const a = asks.map(e => { const r = e.getBoundingClientRect(); return [d(r.right - o.left, y(r), hb.left - o.left, hy), e === pick]; });
+    const b = mods.map(e => { const r = e.getBoundingClientRect(); return [d(hb.right - o.left, hy, r.left - o.left, y(r)), e.dataset.k === pick.dataset.m]; });
+    wire.innerHTML = [...a, ...b].sort((p, q) => p[1] - q[1]).map(([p, on]) => `<path d="${p}"${on ? ' class="on"' : ''}/>`).join('') + '<circle r="7" cx="-99"/>';
+    return [a.find(x => x[1])[0], b.find(x => x[1])[0]];
   };
-  $$('.cls button').forEach(b => b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') !== 'true';
-    $$('.cls button').forEach(x => x.setAttribute('aria-pressed', x === b && on));
-    items.forEach(i => { i.classList.remove('hit', 'now'); i.removeAttribute('data-l'); });
-    hits = on ? items.filter(i => i.dataset.c.split(' ').includes(b.dataset.k)) : [];
-    hits.forEach(h => { h.classList.add('hit'); h.dataset.l = b.textContent; });
-    at = -1;
-    next.hidden = !on;
-    bar.classList.toggle('on', on);
-    st.textContent = on ? `${hits.length} matches` : '';
-  }));
-  next.addEventListener('click', () => go(at + 1));
-
-  const flow = $('.flow'), msg = $('.say p');
-  const said = {ok: 'Published to the channel.', edit: 'Back to the draft with your notes.', no: 'Rejected. Nothing goes live.'};
-  $$('.say button').forEach(b => b.addEventListener('click', () => { flow.dataset.s = b.dataset.a; msg.textContent = said[b.dataset.a]; }));
-
-  $('#print').addEventListener('click', () => print());
-
-  if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
-    const ret = $('.ret'), tag = $('b', ret), box = [0, 0, 0, 0];
-    const names = [['.intro dl div', 'result'], ['.who', 'company'], ['.pic', 'proof'], ['.phone', 'rendered from code'], ['.facts>div', 'fact'], ['.mail', 'best way to reach me']];
-    let el = null, run = false;
-    const tick = () => {
-      if (!el) { run = false; return; }
-      const r = el.getBoundingClientRect(), to = [r.left - 10, r.top - 10, r.width + 20, r.height + 20];
-      to.forEach((v, i) => box[i] += (v - box[i]) * .24);
-      ret.style.transform = `translate(${box[0]}px,${box[1]}px)`;
-      ret.style.width = box[2] + 'px';
-      ret.style.height = box[3] + 'px';
-      requestAnimationFrame(tick);
+  const choose = e => {
+    asks.forEach(a => a.setAttribute('aria-pressed', a === e)); mods.forEach(m => m.classList.toggle('on', m.dataset.k === e.dataset.m));
+    why.textContent = tell[e.dataset.m]; lines(); if (calm) return;
+    const [p, q] = [...wire.querySelectorAll('.on')], dot = wire.querySelector('circle'), id = ++run, t0 = performance.now();
+    const go = t => {
+      if (id !== run) return;
+      const k = (t - t0) / 520, w = k < 1 ? p : q, f = Math.min(1, k < 1 ? k : k - 1); if (k > 2) { dot.setAttribute('cx', -99); return; }
+      const c = w.getPointAtLength(w.getTotalLength() * f); dot.setAttribute('cx', c.x); dot.setAttribute('cy', c.y); requestAnimationFrame(go);
     };
-    addEventListener('pointermove', e => {
-      const t = e.target.closest ? names.map(([s, n]) => [e.target.closest(s), n]).find(x => x[0]) : null;
-      if ((t && t[0]) === el) return;
-      if (t) {
-        if (!el) { const r = t[0].getBoundingClientRect(); box.splice(0, 4, r.left - 40, r.top - 40, r.width + 80, r.height + 80); }
-        el = t[0]; tag.textContent = t[1]; ret.style.opacity = 1;
-        if (!run) { run = true; tick(); }
-      } else { el = null; ret.style.opacity = 0; }
-    }, {passive: true});
-  }
-
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const seen = (el, f) => new IntersectionObserver(e => f(e[0].isIntersecting), {rootMargin: '60px'}).observe(el);
-
-  const fig = $('.hero figure'), pic = $('img', fig), lens = $('.lens'), eye = $('.eye');
-  const edges = () => {
-    const w = 432, h = 592, a = document.createElement('canvas'); a.width = w; a.height = h;
-    const x = a.getContext('2d', {willReadFrequently: true}); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(pic, 0, 0, w, h);
-    const d = x.getImageData(0, 0, w, h).data, g = new Float32Array(w * h), out = x.createImageData(w, h);
-    for (let i = 0; i < g.length; i++) g[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
-    for (let y = 0; y < h; y++) for (let q = 0; q < w; q++) {
-      const i = y * w + q; let m = 0;
-      if (y && q && y < h - 1 && q < w - 1) {
-        const gx = g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1];
-        const gy = g[i + w - 1] + 2 * g[i + w] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - w] - g[i - w + 1];
-        m = Math.min(1, Math.max(0, Math.hypot(gx, gy) / 95 - .12));
-      }
-      out.data.set([28 + 227 * m, 59 + 147 * m, 224 - 193 * m, 255], i * 4);
-    }
-    x.putImageData(out, 0, 0);
-    lens.getContext('2d').drawImage(a, 0, 0, lens.width, lens.height);
-    const L = {x: .14, y: .3}, T = {x: .14, y: .3}; let mine = 0, on = true;
-    const put = () => {
-      lens.style.clipPath = `inset(${L.y * 100}% ${(1 - L.x - .3) * 100}% ${(1 - L.y - .19) * 100}% ${L.x * 100}%)`;
-      eye.style.left = L.x * 100 + '%'; eye.style.top = L.y * 100 + '%';
-    };
-    eye.style.opacity = 1; put();
-    if (calm) return;
-    $('.hero').addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const r = fig.getBoundingClientRect();
-      T.x = Math.min(.72, Math.max(-.02, (e.clientX - r.left) / r.width - .15)); T.y = Math.min(.8, Math.max(.02, (e.clientY - r.top) / r.height - .095)); mine = performance.now();
-    }, {passive: true});
-    const step = t => {
-      if (!on) return;
-      if (t - mine > 2500 || !mine) { T.x = .35 + .3 * Math.sin(t / 2300); T.y = .36 + .22 * Math.sin(t / 3400 + 1); }
-      L.x += (T.x - L.x) * .09; L.y += (T.y - L.y) * .09; put(); requestAnimationFrame(step);
-    };
-    seen(fig, v => { const was = on; on = v; if (v && !was) requestAnimationFrame(step); });
-    requestAnimationFrame(step);
+    requestAnimationFrame(go);
   };
-  pic.complete ? edges() : pic.addEventListener('load', edges);
-
-  const cv = $('#street'), k = cv.getContext('2d'), hold = $('#hold'), thr = $('#thr');
-  let W = 0, H = 0, S = 1, X0 = 0, objs = [], play = !calm, vis = false, last = 0, busy = false;
-  const rnd = (a, b) => a + Math.random() * (b - a), any = a => a[Math.floor(Math.random() * a.length)];
-  const lane = i => H * [.27, .41, .59, .73][i], walk = i => H * [.1, .9][i];
-  const seed = () => {
-    objs = []; let id = 1; const n = Math.max(3, Math.round(W / 380));
-    for (let l = 0; l < 4; l++) for (let i = 0; i < n; i++) {
-      const bus = l === 3 && i === 0;
-      objs.push({t: bus ? 'bus' : 'car', w: (bus ? 190 : 104) * S, h: (bus ? 54 : 48) * S, x: (i + .2 + Math.random() * .3) * (W + 260) / n, l, v: [-92, -70, 78, 60][l] * S, c: bus ? '#FFCE1F' : any(['#fff', '#E4002B', '#1C3BE0', '#aeb4c2', '#fff']), p: rnd(.62, .97), id: id++, f: rnd(0, 9)});
-    }
-    for (let i = 0; i < Math.max(5, W / 150); i++) {
-      const b = i % 4 === 3;
-      objs.push({t: b ? 'bike' : 'person', w: (b ? 66 : 34) * S, h: (b ? 28 : 34) * S, x: rnd(0, W), s: i % 2, o: rnd(-.03, .03), v: any([-1, 1]) * (b ? rnd(48, 60) : rnd(16, 28)) * S, c: any(['#E4002B', '#1C3BE0', '#101114', '#fff']), p: rnd(.42, .93), id: id++, f: rnd(0, 9)});
-    }
-  };
-  const rr = (x, y, w, h, r, c) => { k.fillStyle = c; k.beginPath(); k.roundRect(x, y, w, h, r); k.fill(); };
-  const dot = (x, y, r, c) => { k.fillStyle = c; k.beginPath(); k.arc(x, y, r, 0, 7); k.fill(); };
-  const shape = (o, y, t) => {
-    k.save(); k.translate(o.x, y); if (o.v < 0) k.scale(-1, 1);
-    const w = o.w, h = o.h;
-    if (o.t === 'car' || o.t === 'bus') {
-      rr(-w / 2 + 5, -h / 2 + 8, w, h, h * .24, 'rgba(0,0,0,.38)'); rr(-w / 2, -h / 2, w, h, h * .24, o.c);
-      if (o.t === 'car') {
-        rr(-w * .3, -h * .4, w * .54, h * .8, h * .18, '#1a2233'); rr(-w * .17, -h * .36, w * .27, h * .72, h * .1, o.c);
-        rr(-w * .15, -h * .36, w * .23, h * .16, 3, 'rgba(255,255,255,.28)');
-      } else { rr(w * .4, -h * .4, w * .07, h * .8, 4, '#1a2233'); for (let i = 0; i < 3; i++) rr(-w * .4 + i * w * .26, -h * .24, w * .18, h * .48, 5, 'rgba(0,0,0,.14)'); }
-      rr(w / 2 - 6, -h * .4, 6, h * .22, 3, '#fff7c9'); rr(w / 2 - 6, h * .18, 6, h * .22, 3, '#fff7c9');
-      rr(-w / 2, -h * .4, 4, h * .22, 2, '#ff5a4a'); rr(-w / 2, h * .18, 4, h * .22, 2, '#ff5a4a');
-    } else {
-      const u = 34 * S, q = Math.sin(t / 140 + o.f) * u * .13;
-      if (o.t === 'bike') { rr(-w / 2, -2, w, 4, 2, '#101114'); rr(w * .24, -h * .42, 4, h * .84, 2, '#101114'); }
-      else { rr(q - u * .02, -u * .27, u * .26, u * .17, 4, '#101114'); rr(-q - u * .02, u * .1, u * .26, u * .17, 4, '#101114'); }
-      k.fillStyle = 'rgba(0,0,0,.22)'; k.beginPath(); k.ellipse(4, 6, u * .24, u * .42, 0, 0, 7); k.fill();
-      k.fillStyle = o.c; k.beginPath(); k.ellipse(0, 0, u * .22, u * .4, 0, 0, 7); k.fill(); dot(2, 0, u * .19, '#5b3b28');
-    }
-    k.restore();
-  };
-  const draw = t => {
-    k.fillStyle = '#d9dce3'; k.fillRect(0, 0, W, H);
-    k.strokeStyle = '#c5c9d3'; k.lineWidth = 1; k.beginPath(); for (let x = 0; x < W; x += 46 * S) { k.moveTo(x, 0); k.lineTo(x, H); } k.stroke();
-    k.fillStyle = '#2c303a'; k.fillRect(0, H * .19, W, H * .62); k.fillStyle = '#fff'; k.fillRect(0, H * .19, W, 5); k.fillRect(0, H * .81 - 5, W, 5);
-    k.fillStyle = '#FFCE1F'; k.fillRect(0, H * .5 - 6, W, 4); k.fillRect(0, H * .5 + 2, W, 4);
-    k.fillStyle = 'rgba(255,255,255,.75)'; for (let x = 20; x < W; x += 96 * S) { k.fillRect(x, H * .34, 48 * S, 4); k.fillRect(x, H * .66, 48 * S, 4); }
-    for (let i = 0, x = 60; x < W; x += 230 * S, i++) { const y = i % 2 ? H * .975 : H * .025, r = 34 * S; dot(x + 6, y + 8, r, 'rgba(0,0,0,.18)'); dot(x, y, r, '#2f7d4a'); dot(x - r * .25, y - r * .25, r * .62, '#46a062'); }
-    const lim = thr.value / 100, n = [0, 0, 0], Y = o => o.l === undefined ? walk(o.s) + o.o * H : lane(o.l);
-    objs.forEach(o => shape(o, Y(o), t));
-    k.font = `700 ${W < 700 ? 12 : 14}px Archivo,sans-serif`; k.textBaseline = 'middle';
-    objs.forEach(o => {
-      const c = Math.min(.99, o.p + Math.sin(t / 700 + o.f) * .045); if (c < lim || o.x < X0 + o.w / 2 || o.x > W + o.w / 2) return;
-      const g = o.t === 'person' ? 1 : o.t === 'bike' ? 2 : 0, col = ['#FFCE1F', '#E4002B', '#1C3BE0'][g]; n[g]++;
-      const j = Math.sin(t / 90 + o.f) * .8, x = o.x - o.w / 2 - 7 + j, y = Y(o) - o.h / 2 - 7, tx = `${o.t} ${c.toFixed(2)}`, tw = k.measureText(tx).width + 12;
-      k.strokeStyle = col; k.lineWidth = 3; k.strokeRect(x, y, o.w + 14, o.h + 14);
-      k.fillStyle = col; const up = y > 24 ? y - 21 : y + o.h + 14; k.fillRect(x - 1.5, up, tw, 21); k.fillStyle = g ? '#fff' : '#101114'; k.fillText(tx, x + 5, up + 11);
-    });
-    n.forEach((v, i) => { const e = $('#c' + i); if (e.textContent !== String(v)) e.textContent = v; });
-  };
-  const loop = t => {
-    if (!play || !vis) { busy = false; return; }
-    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-    objs.forEach(o => { o.x += o.v * dt; const m = 130 + o.w; if (o.x > W + m) o.x = -m; if (o.x < -m) o.x = W + m; });
-    draw(t); requestAnimationFrame(loop);
-  };
-  const start = () => { if (!busy && play && vis) { busy = true; last = performance.now(); requestAnimationFrame(loop); } };
-  const size = () => {
-    const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), fresh = Math.abs(r.width - W) > 1;
-    W = r.width; H = r.height; S = H < 400 ? .62 : 1; const pr = $('.panel').getBoundingClientRect(); X0 = pr.top < r.bottom - 5 ? pr.right - r.left : 0; cv.width = W * d; cv.height = H * d; k.setTransform(d, 0, 0, d, 0, 0); if (fresh) seed(); draw(performance.now());
-  };
-  new ResizeObserver(size).observe(cv); seen(cv, v => { vis = v; start(); });
-  thr.addEventListener('input', () => { $('#thv').textContent = thr.value + '%'; if (!play) draw(performance.now()); });
-  const say = () => { hold.textContent = play ? 'Pause video' : 'Play video'; };
-  hold.removeAttribute('aria-pressed'); say();
-  hold.addEventListener('click', () => { play = !play; say(); start(); });
-
-  const film = $('video'); let own = false;
-  if (!calm) new IntersectionObserver(e => { if (e[0].isIntersecting) { if (!own) film.play().catch(() => {}); } else if (!film.paused) { own = false; film.pause(); } }, {threshold: .5}).observe(film);
-  film.addEventListener('pause', () => { const r = film.getBoundingClientRect(); own = r.top < innerHeight && r.bottom > 0 && !document.hidden; });
+  asks.forEach(a => a.addEventListener('click', () => choose(a)));
+  new ResizeObserver(lines).observe(os); document.fonts.ready.then(lines);
 }
